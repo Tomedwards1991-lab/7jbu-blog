@@ -1,0 +1,30 @@
+{% extends "blog/base.html" %}
+
+{% block title %}Manage | 7JBU Blogs{% endblock %}
+
+{% block content %}
+<section class="manage-shell">
+    <div class="manage-header">
+        <div>
+            <p class="meta">Control panel</p>
+            <h1>Manage the blog</h1>
+        </div>
+        <a class="button-primary" href="{% url 'blog:post_create' %}">New post</a>
+    </div>
+
+    <div class="manage-grid">
+        <section class="manage-card">
+            <h2>Posts</h2>
+            <p>Create, edit, and publish posts.</p>
+            <a class="button-secondary" href="{% url 'blog:manage_posts' %}">Open posts</a>
+        </section>
+        {% if user.is_superuser %}
+            <section class="manage-card">
+                <h2>Users</h2>
+                <p>Create accounts and choose who can manage the site.</p>
+                <a class="button-secondary" href="{% url 'blog:manage_users' %}">Open users</a>
+            </section>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

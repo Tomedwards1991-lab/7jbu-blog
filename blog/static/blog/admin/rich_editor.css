@@ -1,0 +1,45 @@
+.rich-editor-toolbar {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 8px;
+}
+
+.rich-editor-toolbar button {
+    background: #fff;
+    border: 1px solid #c7c7c7;
+    border-radius: 4px;
+    color: #1f2933;
+    cursor: pointer;
+    font-weight: 700;
+    min-height: 32px;
+    padding: 5px 10px;
+}
+
+.rich-editor-toolbar button:hover {
+    border-color: #417690;
+    color: #0f4f65;
+}
+
+.rich-editor-surface {
+    background: #fff;
+    border: 1px solid #c7c7c7;
+    border-radius: 4px;
+    min-height: 260px;
+    padding: 14px;
+}
+
+.rich-editor-surface:focus {
+    border-color: #417690;
+    box-shadow: 0 0 0 2px rgba(65, 118, 144, 0.16);
+    outline: none;
+}
+
+.rich-editor-surface p {
+    margin: 0 0 1em;
+}
+
+.rich-editor-source {
+    display: none;
+}

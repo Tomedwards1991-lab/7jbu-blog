@@ -1,0 +1,40 @@
+{% extends "blog/base.html" %}
+
+{% block title %}{{ post.title }} | 7JBU Blogs{% endblock %}
+
+{% block content %}
+<article class="post-detail">
+    <a class="back-link" href="{% url 'blog:post_list' %}">Back to posts</a>
+    <p class="meta">{{ post.published_at|date:"F j, Y" }} by {{ post.author }}</p>
+    <h1>{{ post.title }}</h1>
+    {% if post.excerpt %}
+        <p class="lede">{{ post.excerpt }}</p>
+    {% endif %}
+    {% if post.featured_image %}
+        <figure class="featured-image">
+            <img src="{{ post.featured_image.url }}" alt="{{ post.featured_image_alt|default:post.title }}">
+        </figure>
+    {% endif %}
+    <div class="body">
+        {{ post.body|safe }}
+    </div>
+    {% if post.sources or post.source_justification %}
+        <section class="post-sources">
+            <h2>Sources</h2>
+            {% if post.sources %}
+                <ul>
+                    {% for source in post.sources.splitlines %}
+                        {% if source %}
+                            <li>{{ source|urlize }}</li>
+                        {% endif %}
+                    {% endfor %}
+                </ul>
+            {% endif %}
+            {% if post.source_justification %}
+                <h3>Why these sources?</h3>
+                <div>{{ post.source_justification|linebreaks }}</div>
+            {% endif %}
+        </section>
+    {% endif %}
+</article>
+{% endblock %}

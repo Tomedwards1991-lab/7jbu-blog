@@ -1,0 +1,93 @@
+{% extends "blog/base.html" %}
+
+{% block title %}7JBU Blogs{% endblock %}
+
+{% block content %}
+<section class="search-panel" aria-label="Search blog posts">
+    <form method="get">
+        <div>
+            <label for="content">Search words</label>
+            <input id="content" name="content" type="search" value="{{ filters.content }}" placeholder="Try reading, homework, calm">
+        </div>
+        <div>
+            <label for="creator">Creator</label>
+            <input id="creator" name="creator" type="search" value="{{ filters.creator }}" placeholder="Name or username">
+        </div>
+        <div>
+            <label for="date">Date</label>
+            <input id="date" name="date" type="date" value="{{ filters.date }}">
+        </div>
+        <div class="search-actions">
+            <button class="button-primary" type="submit">Search</button>
+            {% if has_filters %}
+                <a class="button-secondary" href="{% url 'blog:post_list' %}">Clear</a>
+            {% endif %}
+        </div>
+    </form>
+</section>
+
+<section class="timeline" aria-label="Published posts timeline">
+    {% for post in posts %}
+        <article class="timeline-item{% if post.featured_image %} has-image{% endif %}">
+            <div class="vote-box" aria-label="Vote for {{ post.title }}">
+                <strong>{{ post.vote_total|default:0 }}</strong>
+                <span>votes</span>
+                {% if user.is_authenticated %}
+                    {% if post.user_vote %}
+                        <span class="vote-status">
+                            You voted {% if post.user_vote == 1 %}up{% else %}down{% endif %}
+                        </span>
+                        <form action="{% url 'blog:undo_vote' post.pk %}" method="post">
+                            {% csrf_token %}
+                            <button class="vote-undo" type="submit">Undo vote</button>
+                        </form>
+                    {% else %}
+                        <form action="{% url 'blog:vote_post' post.pk 'up' %}" method="post">
+                            {% csrf_token %}
+                            <button class="vote-up" type="submit">Vote up</button>
+                        </form>
+                        <form action="{% url 'blog:vote_post' post.pk 'down' %}" method="post">
+                            {% csrf_token %}
+                            <button class="vote-down" type="submit">Vote down</button>
+                        </form>
+                    {% endif %}
+                {% else %}
+                    <a href="{% url 'login' %}?next={{ request.path }}">Log in to vote</a>
+                {% endif %}
+            </div>
+            <div class="timeline-content">
+                <p class="meta">By {{ post.author }}</p>
+                <h2><a href="{{ post.get_absolute_url }}">{{ post.title }}</a></h2>
+                <p>{{ post.summary }} <a class="read-more" href="{{ post.get_absolute_url }}">Read more</a></p>
+            </div>
+            {% if post.featured_image %}
+                <a class="timeline-image" href="{{ post.get_absolute_url }}">
+                    <img src="{{ post.featured_image.url }}" alt="{{ post.featured_image_alt|default:post.title }}">
+                </a>
+            {% endif %}
+        </article>
+    {% empty %}
+        <div class="empty-state">
+            {% if has_filters %}
+                <h2>No posts found.</h2>
+                <p>Try a different word, creator, or date.</p>
+            {% else %}
+                <h2>No published posts yet.</h2>
+                <p>Create a post in the admin or run the sample content command to get started.</p>
+            {% endif %}
+        </div>
+    {% endfor %}
+</section>
+
+{% if is_paginated %}
+    <nav class="pagination" aria-label="Pagination">
+        {% if page_obj.has_previous %}
+            <a href="?{% if querystring %}{{ querystring }}&{% endif %}page={{ page_obj.previous_page_number }}">Previous</a>
+        {% endif %}
+        <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+        {% if page_obj.has_next %}
+            <a href="?{% if querystring %}{{ querystring }}&{% endif %}page={{ page_obj.next_page_number }}">Next</a>
+        {% endif %}
+    </nav>
+{% endif %}
+{% endblock %}

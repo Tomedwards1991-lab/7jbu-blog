@@ -1,0 +1,33 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}7JBU Blogs{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'blog/css/site.css' %}">
+</head>
+<body>
+    <header class="site-header">
+        <nav class="nav">
+            <a class="brand" href="{% url 'blog:post_list' %}">7JBU Blogs</a>
+            <div class="nav-actions">
+                {% if user.is_authenticated %}
+                    <span class="user-label">{{ user.username }}</span>
+                    <a class="admin-link" href="{% url 'blog:management_home' %}">Manage</a>
+                    <form class="logout-form" action="{% url 'logout' %}" method="post">
+                        {% csrf_token %}
+                        <button class="admin-link" type="submit">Log out</button>
+                    </form>
+                {% else %}
+                    <a class="admin-link" href="{% url 'login' %}?next={{ request.path }}">Log in</a>
+                {% endif %}
+            </div>
+        </nav>
+    </header>
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

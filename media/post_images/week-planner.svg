@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" role="img" aria-labelledby="title desc">
+  <title id="title">Weekly planner</title>
+  <desc id="desc">A colourful weekly planner with tick boxes.</desc>
+  <rect width="900" height="600" fill="#dbeafe"/>
+  <rect x="85" y="75" width="730" height="450" rx="34" fill="#ffffff" stroke="#2563eb" stroke-width="12"/>
+  <rect x="85" y="75" width="730" height="95" rx="34" fill="#bfdbfe"/>
+  <text x="450" y="138" text-anchor="middle" font-family="Trebuchet MS, Arial, sans-serif" font-size="48" font-weight="800" fill="#172033">My Week</text>
+  <g font-family="Trebuchet MS, Arial, sans-serif" font-size="34" font-weight="800" fill="#172033">
+    <text x="150" y="240">Mon</text><text x="150" y="310">Tue</text><text x="150" y="380">Wed</text><text x="150" y="450">Thu</text>
+  </g>
+  <g fill="#eaf3ff" stroke="#c9d7e6" stroke-width="6">
+    <rect x="290" y="205" width="390" height="50" rx="12"/><rect x="290" y="275" width="390" height="50" rx="12"/>
+    <rect x="290" y="345" width="390" height="50" rx="12"/><rect x="290" y="415" width="390" height="50" rx="12"/>
+  </g>
+  <g fill="none" stroke="#15803d" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M710 220l20 20 46-50"/><path d="M710 360l20 20 46-50"/>
+  </g>
+</svg>

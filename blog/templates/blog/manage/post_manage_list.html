@@ -1,0 +1,38 @@
+{% extends "blog/base.html" %}
+
+{% block title %}Posts | 7JBU Blogs{% endblock %}
+
+{% block content %}
+<section class="manage-shell">
+    <div class="manage-header">
+        <div>
+            <p class="meta">Post management</p>
+            <h1>Your posts</h1>
+        </div>
+        <a class="button-primary" href="{% url 'blog:post_create' %}">New post</a>
+    </div>
+
+    <div class="table-list">
+        {% for post in posts %}
+            <article class="table-row">
+                <div>
+                    <h2>{{ post.title }}</h2>
+                    <p>{{ post.get_status_display }} by {{ post.author }}</p>
+                </div>
+                <div class="row-actions">
+                    <a class="button-secondary" href="{% url 'blog:post_edit' post.pk %}">Edit</a>
+                    <form action="{% url 'blog:post_delete' post.pk %}" method="post">
+                        {% csrf_token %}
+                        <button class="button-danger" type="submit">Delete</button>
+                    </form>
+                </div>
+            </article>
+        {% empty %}
+            <section class="manage-card">
+                <h2>No posts yet</h2>
+                <p>Create your first post when you are ready.</p>
+            </section>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
